@@ -30,6 +30,15 @@ function totales() {
   return { subtotal, descuento, total: subtotal - descuento, d };
 }
 
+// Regla: un descuento de valor fijo mayor que el subtotal dejaría el total negativo.
+// Devuelve el mensaje de error, o null si el descuento es válido.
+function errorDescuento() {
+  const { subtotal, d } = totales();
+  if (!d || d.tipo !== "valor" || subtotal === 0 || Number(d.valor) <= subtotal) return null;
+  return `El descuento "${d.nombre}" (${formatearMoneda(d.valor)}) es mayor que el subtotal (${formatearMoneda(subtotal)}): ` +
+    "el total quedaría negativo. Quita el descuento o agrega más productos.";
+}
+
 // ---------- Carrito ----------
 export function agregarAVenta(producto, cantidad) {
   const linea = estado.venta.find((l) => mismoId(l.productoId, producto.id));
@@ -86,10 +95,10 @@ function dibujarVenta() {
   el("factura-descuento").textContent = "-" + formatearMoneda(descuento);
   el("factura-total").textContent = formatearMoneda(total);
 
-  // Un descuento de valor fijo mayor al subtotal dejaría el total negativo: se avisa
-  if (d && d.tipo === "valor" && Number(d.valor) > subtotal && subtotal > 0) {
-    el("factura-descuento").textContent = "No aplica";
-  }
+  // Descuento que dejaría el total negativo: se marca en rojo y no se deja cobrar
+  const invalido = Boolean(errorDescuento());
+  el("fila-descuento").classList.toggle("descuento-invalido", invalido);
+  if (invalido) el("factura-descuento").textContent = "Supera el subtotal";
 
   const esEfectivo = metodo === "Efectivo";
   el("campo-recibido").classList.toggle("oculto", !esEfectivo);
@@ -198,6 +207,7 @@ export async function cargarVentasAbiertas() {
 async function guardarVentaAbierta() {
   if (guardando) return;
   if (estado.venta.length === 0) return mostrarToast("Agrega al menos un producto.");
+  if (errorDescuento()) return mostrarToast(errorDescuento(), 5000);
   const boton = el("btn-guardar-abierta");
   guardando = true;
   boton.disabled = true;
@@ -262,7 +272,8 @@ async function cerrarVenta() {
 
   // Validaciones rápidas en el navegador (el backend las repite: es la fuente de verdad)
   if (estado.venta.length === 0) return mostrarToast("Agrega al menos un producto.");
-  if (metodo === "Debe" && !el("cliente").value) return mostrarToast("Para el método Debe debes elegir un cliente.", 3500);
+  if (errorDescuento()) return mostrarToast(errorDescuento(), 5000);
+  if (metodo === "Debe" && !el("cliente").value) return mostrarToast("Para el método Debe debes elegir un cliente.", 4000);
   if (metodo === "Efectivo" && recibido < total) return mostrarToast("El valor recibido no cubre el total.", 3500);
 
   const boton = el("btn-cerrar");

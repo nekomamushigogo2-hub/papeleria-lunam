@@ -110,6 +110,14 @@ kbd {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 body[data-rol="cajero"] [data-solo-admin] { display: none !important; }
+body:not([data-rol="cajero"]) [data-solo-cajero] { display: none !important; }
+.aviso-rol {
+  display: flex; gap: var(--e-2); align-items: flex-start;
+  margin: 0 0 var(--e-4); padding: var(--e-3) var(--e-4); border-radius: var(--r-control);
+  background: var(--aviso-suave); color: var(--aviso); font-size: var(--t-sm); font-weight: 700;
+}
+.aviso-rol:empty { display: none; }
+.fila-descuento.descuento-invalido span { color: var(--margen) !important; font-weight: 700; }
 
 /* ---------- 3. Botones ---------- */
 .btn, .btn-add, .btn-cerrar, .btn-guardar-factura, .btn-vaciar, .btn-recuperar,
@@ -595,6 +603,7 @@ body.dark-mode .toast.exito, body.dark-mode .toast.error { color: #111; }
   .ir-venta-movil .marcado { font-size: var(--t-lg); color: var(--resaltador-texto); }
   .ir-venta-movil { transition: transform .2s ease, opacity .2s ease; }
   .ir-venta-movil.panel-visible { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  .toast { bottom: 88px; }   /* encima de la barra "Ver venta" */
   .invoice-panel { margin-bottom: 16px; }
 }
 @media (max-width: 860px) {

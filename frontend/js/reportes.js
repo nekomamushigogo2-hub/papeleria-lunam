@@ -168,7 +168,7 @@ async function generar() {
 }
 
 export function iniciarReportes() {
-  ponerRango("mes");
+  ponerRango("hoy");   // la vista inicial es el cierre del día
   el("btn-generar-reportes").addEventListener("click", generar);
   document.querySelector(".atajos-fecha").addEventListener("click", (e) => {
     const b = e.target.closest("[data-rango]");

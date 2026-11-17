@@ -23,7 +23,7 @@ function dibujarLista() {
   const editable = puedeEditar();
 
   el("form-entidades").classList.toggle("oculto", !editable);
-  el("nota-entidades").textContent = editable ? "" : "Solo el administrador puede modificar este listado.";
+  el("nota-entidades").textContent = editable ? "" : "Como cajero puedes consultar este listado, pero solo el administrador puede crear, editar o eliminar registros aquí.";
 
   if (lista.length === 0) {
     contenedor.innerHTML = '<p class="historial-vacio">No hay registros creados.</p>';
