@@ -15,7 +15,7 @@ import { recargar } from "./datos.js";
 import { mostrarFactura, cargarHistorial } from "./historial.js";
 
 const el = (id) => document.getElementById(id);
-const METODOS = ["Efectivo", "Nequi", "Debe"];
+const METODOS = ["Efectivo", "Nequi", "Debe", "Daviplata", "Transferencia"];
 
 // ===================================================================
 // CORRECCIÓN DE VENTA CERRADA

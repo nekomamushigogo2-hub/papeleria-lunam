@@ -13,7 +13,7 @@ import { alCambiar, recargar } from "./datos.js";
 import { abrirFormularioProducto } from "./productos.js";
 import { mostrarFactura, cargarHistorial } from "./historial.js";
 
-const METODOS_PAGO = ["Efectivo", "Nequi", "Debe"];
+const METODOS_PAGO = ["Efectivo", "Nequi", "Debe", "Daviplata", "Transferencia"];
 
 const el = (id) => document.getElementById(id);
 let metodo = "Efectivo";

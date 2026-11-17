@@ -126,13 +126,17 @@ class Venta(models.Model):
     ESTADOS = [(ABIERTA, "Abierta"), (CERRADA, "Cerrada")]
 
     EFECTIVO, NEQUI, DEBE = "Efectivo", "Nequi", "Debe"
-    METODOS = [(EFECTIVO, "Efectivo"), (NEQUI, "Nequi"), (DEBE, "Debe")]
+    DAVIPLATA, TRANSFERENCIA = "Daviplata", "Transferencia"
+    # Para agregar un método nuevo: sumarlo aquí, en js/venta.js, js/ventas-admin.js
+    # y en el filtro del historial (index.html); luego makemigrations + migrate.
+    METODOS = [(EFECTIVO, "Efectivo"), (NEQUI, "Nequi"), (DEBE, "Debe"),
+               (DAVIPLATA, "Daviplata"), (TRANSFERENCIA, "Transferencia")]
 
     fecha = models.DateTimeField(auto_now_add=True)          # creación
     fecha_cierre = models.DateTimeField(null=True, blank=True)
     estado = models.CharField(max_length=10, choices=ESTADOS, default=ABIERTA)
     cliente = models.ForeignKey(Cliente, on_delete=models.PROTECT, null=True, blank=True, related_name="ventas")
-    metodo_pago = models.CharField(max_length=10, choices=METODOS, default=EFECTIVO)
+    metodo_pago = models.CharField(max_length=20, choices=METODOS, default=EFECTIVO)
 
     # Totales (se recalculan en el backend, nunca se confía en lo que manda el navegador)
     subtotal = models.PositiveIntegerField(default=0)
